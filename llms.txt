@@ -12,6 +12,7 @@
 - [料金](https://hdnjapan.com/pricing.html): LHub（初期導入費200,000円・月額30,000円）と医療機関向けAI記事制作・公開支援システム（初期110,000円・月額55,000円）の独立した料金、追加対応、FAQ。表示価格はいずれも税別。LHub運用支援は月額65,000円（税別）で併用でき、併用時は月額95,000円（税別）。
 - [HDN Articles](https://hdnjapan.com/article-service.html): 医師の知識を記事へ変え、Google検索・AI検索から見つけられる記事サイトを制作・運用・保守する月額システム。記事作成・編集・公開本数に制限なし。
 - [SNS・動画戦略](https://hdnjapan.com/medical-sns.html): 医療機関向けのSNS、動画、患者導線を一体で考える支援。
+- クリニックのホームページ制作・リニューアル: 診療案内、料金、予約導線まで含めた医療機関のホームページ制作と、検索・広告から相談までの導線整備。支援範囲と費用は着手前に案内。
 - [無料相談・患者導線診断](https://hdnjapan.com/consultation.html): 相談で扱うテーマと進め方。
 - [LHub導入LP](https://hdnjapan.com/lhub-lp.html): オンライン診療・自費診療の予約・問診・決済案内・患者管理をLINEでつなぐLHubの導入案内と料金。
 - [セミナー情報](https://seminar.hdnjapan.com/): HDNが開催する医療経営・自費診療セミナーの案内と申込。
