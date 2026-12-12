@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>広告を続けても予約が増えないクリニックへ｜集患・自費の立て直し診断 | 株式会社HDN</title>
+  <link rel="canonical" href="https://hdnjapan.com/rebuild.html">
+  <meta name="description" content="広告費をかけても問い合わせ・予約が増えない、自費メニューが散らかって何を推すか決まらない。株式会社HDNが集患・メニュー・導線・計測の4か所を切り分け、立て直しの順番を整理します。">
+  <style>
+    :root {
+      --ink: #252222;
+      --muted: #6f6464;
+      --line: #eadcdc;
+      --soft: #fff7f6;
+      --soft-2: #fdebea;
+      --red: #d7352a;
+      --red-2: #a82019;
+      --red-3: #7d1713;
+      --white: #ffffff;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: "BIZ UDPGothic", "BIZ UDP Gothic", "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, system-ui, sans-serif;
+      line-height: 1.75;
+      letter-spacing: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      width: min(var(--max), calc(100% - 40px));
+      min-height: 72px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .brand-logo {
+      width: 118px;
+      height: auto;
+      display: block;
+    }
+
+    .brand small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: #3d3434;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .mobile-nav-inner {
+      width: min(var(--max), calc(100% - 28px));
+      margin: 0 auto;
+      padding: 10px 0 12px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mobile-nav a {
+      min-height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(215, 53, 42, 0.2);
+      border-radius: 6px;
+      background: var(--soft);
+      color: var(--red-2);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .mobile-nav a[aria-current="page"] {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 6px;
+      border: 1px solid var(--red);
+      background: var(--red);
+      color: var(--white);
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .button.secondary {
+      background: var(--white);
+      color: var(--red-2);
+    }
+
+    .hero {
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(255, 247, 246, 0.98), rgba(255, 247, 246, 0.76)),
+        radial-gradient(circle at 84% 18%, rgba(255, 214, 209, 0.58), transparent 35%),
+        linear-gradient(135deg, #fffafa, #fff0ee);
+    }
+
+    .hero-inner {
+      width: min(var(--max), calc(100% - 40px));
+      min-height: 560px;
+      margin: 0 auto;
+      padding: 74px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(330px, 0.72fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: var(--red-2);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(36px, 5vw, 56px);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 24px 0 0;
+      max-width: 720px;
+      color: #4b3f3f;
+      font-size: 18px;
+      line-height: 1.95;
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .diagnosis-box {
+      border: 1px solid rgba(215, 53, 42, 0.18);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 26px 72px rgba(74, 31, 28, 0.13);
+      padding: 24px;
+    }
+
+    .diagnosis-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      padding: 12px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+
+    .diagnosis-box h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.35;
+    }
+
+    .diagnosis-list {
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .diagnosis-list li {
+      position: relative;
+      padding: 12px 0 12px 22px;
+      border-bottom: 1px solid #f0e4e4;
+      color: #4f4141;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .diagnosis-list li:last-child { border-bottom: 0; }
+
+    .diagnosis-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.15em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    .section.alt {
+      background: var(--soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.76fr) minmax(280px, 0.58fr);
+      gap: 44px;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.3;
+    }
+
+    .section-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .grid-3,
+    .grid-4 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-3 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      min-height: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.45;
+    }
+
+    .card p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .tag {
+      display: inline-flex;
+      margin-bottom: 14px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--soft-2);
+      color: var(--red-2);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .flow {
+      counter-reset: step;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step, decimal-leading-zero);
+      display: block;
+      margin-bottom: 14px;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .wide-band {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 34px;
+      align-items: center;
+      padding: 34px;
+      border-radius: 8px;
+      background: #282525;
+      color: var(--white);
+    }
+
+    .wide-band h2 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.4;
+    }
+
+    .wide-band p {
+      margin: 12px 0 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 700;
+    }
+
+    .contact {
+      padding: 72px 0;
+      background: var(--red-3);
+      color: var(--white);
+    }
+
+    .contact-wrap {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .contact h2 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.35;
+    }
+
+    .contact p {
+      margin: 12px 0 0;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 700;
+    }
+
+    .contact .button {
+      background: var(--white);
+      border-color: var(--white);
+      color: var(--red-2);
+    }
+
+    .contact-promise {
+      border: 1px solid rgba(215, 53, 42, 0.22);
+      border-radius: 8px;
+      background: #fffafa;
+      padding: 26px 28px;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .contact-promise h3 {
+      margin: 0;
+      color: var(--red);
+      font-size: 24px;
+      line-height: 1.55;
+    }
+
+    .contact-promise ::selection {
+      background: #ffd8d5;
+      color: #151b18;
+    }
+
+    .promise-label {
+      display: inline-flex;
+      margin: 16px 0 14px;
+      padding: 6px 18px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .promise-list {
+      display: grid;
+      gap: 12px;
+      max-width: 760px;
+      margin: 0 auto 18px;
+      padding: 0;
+      list-style: none;
+      text-align: left;
+    }
+
+    .promise-list li {
+      position: relative;
+      padding-left: 30px;
+      color: #151b18;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.65;
+    }
+
+    .promise-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 13px;
+      height: 13px;
+      border: 3px solid var(--red);
+      border-radius: 50%;
+    }
+
+    .promise-foot {
+      display: inline-block;
+      margin: 0;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(215, 53, 42, 0.24);
+      background: #ffe5e1 !important;
+      color: #7f1710 !important;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .promise-foot::selection {
+      background: #ffd0ca;
+      color: #45100b;
+    }
+
+    .footer {
+      padding: 34px 0;
+      background: #111;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 960px) {
+      .nav { display: none; }
+      .mobile-nav { display: block; }
+      .hero-inner,
+      .section-head,
+      .wide-band,
+      .contact-inner { grid-template-columns: 1fr; }
+      .hero-inner { min-height: auto; }
+      .grid-3,
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner,
+      .container,
+      .contact-inner,
+      .footer-inner,
+      .hero-inner { width: min(100% - 28px, var(--max)); }
+      .hero-inner { padding: 54px 0; }
+      .section { padding: 62px 0; }
+      h1 { font-size: 34px; }
+      .lead { font-size: 16px; }
+      .button { width: 100%; }
+      .grid-3,
+      .grid-4 { grid-template-columns: 1fr; }
+      .card,
+      .wide-band { padding: 20px; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-hdn.svg?v=20260715">
+  <link rel="shortcut icon" type="image/svg+xml" href="assets/favicon-hdn.svg?v=20260715">
+  <link rel="stylesheet" href="assets/hdn-fixes.css?v=20260715">
+  <meta name="theme-color" content="#d7352a">
+  <link rel="stylesheet" href="assets/editorial.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="株式会社HDN">
+  <meta property="og:title" content="広告を続けても予約が増えないクリニックへ｜集患・自費の立て直し診断 | 株式会社HDN">
+  <meta property="og:description" content="広告費をかけても問い合わせ・予約が増えない、自費メニューが散らかって何を推すか決まらない。株式会社HDNが集患・メニュー・導線・計測の4か所を切り分け、立て直しの順番を整理します。">
+  <meta property="og:url" content="https://hdnjapan.com/rebuild.html">
+  <meta property="og:image" content="https://hdnjapan.com/assets/hadano-profile.jpg">
+  <meta property="og:image:alt" content="広告を続けても予約が増えないクリニックへ｜集患・自費の立て直し診断 | 株式会社HDN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="広告を続けても予約が増えないクリニックへ｜集患・自費の立て直し診断 | 株式会社HDN">
+  <meta name="twitter:description" content="広告費をかけても問い合わせ・予約が増えない、自費メニューが散らかって何を推すか決まらない。株式会社HDNが集患・メニュー・導線・計測の4か所を切り分け、立て直しの順番を整理します。">
+  <meta name="twitter:image" content="https://hdnjapan.com/assets/hadano-profile.jpg">
+  <meta name="twitter:image:alt" content="広告を続けても予約が増えないクリニックへ｜集患・自費の立て直し診断 | 株式会社HDN">
+  <style id="conversion-trust-style">
+    .precontact-trust{padding:34px 0!important;border-top:1px solid #d9d3cb!important;border-bottom:1px solid #d9d3cb!important;background:#f1eee8!important}
+    .precontact-inner{width:min(1120px,calc(100% - 40px));margin:auto;display:grid;grid-template-columns:minmax(220px,.58fr) minmax(0,1.2fr);gap:12px 42px;align-items:start}
+    .precontact-inner>strong{font-size:18px;line-height:1.5}.precontact-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #cfc8bf}
+    .precontact-points span{padding:10px 12px 10px 0;border-bottom:1px solid #cfc8bf;font-size:13px;font-weight:700}.precontact-inner p{grid-column:2;margin:0;color:#6d6660;font-size:12px;line-height:1.7}
+    @media(max-width:760px){.precontact-inner{width:min(100% - 28px,1120px);grid-template-columns:1fr;gap:14px}.precontact-points{grid-template-columns:1fr}.precontact-inner p{grid-column:1}.precontact-points span{padding:9px 0}}
+  </style>
+  <link rel="stylesheet" href="assets/mobile-audit.css">
+<style id="trust-pages-style">
+  .trust-detail{padding:72px 0;border-top:1px solid #d9d3cb;background:#f7f5f1}
+  .trust-detail-inner{width:min(1040px,calc(100% - 40px));margin:auto}
+  .trust-detail-head{display:grid;grid-template-columns:minmax(220px,.58fr) minmax(0,1fr);gap:28px 54px;align-items:start;margin-bottom:28px}
+  .trust-detail-head h2{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.3}
+  .trust-detail-head p{margin:2px 0 0;color:#6d6660;line-height:1.9;font-weight:600}
+  .trust-detail-list{border-top:1px solid #cfc8bf}
+  .trust-detail-row{display:grid;grid-template-columns:minmax(210px,.55fr) minmax(0,1.25fr);gap:24px 48px;padding:22px 0;border-bottom:1px solid #cfc8bf}
+  .trust-detail-row strong{font-size:17px;line-height:1.55}
+  .trust-detail-row p{margin:0;color:#5f5954;line-height:1.85}
+  .consultation-output{background:#f1eee8}
+  .consultation-output .trust-detail-row strong{color:#8f201b}
+  @media(max-width:760px){.trust-detail{padding:50px 0}.trust-detail-inner{width:min(100% - 28px,1040px)}.trust-detail-head,.trust-detail-row{grid-template-columns:1fr;gap:10px}.trust-detail-row{padding:18px 0}}
+</style>
+<style id="legal-footer-style">
+.legal-footer{padding:32px 0!important}.legal-footer .footer-inner{display:block!important}.legal-footer .foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 14px}.legal-footer .foot-links a{color:rgba(255,255,255,.88)!important;font-size:12px;text-decoration:none}.legal-footer .foot-links a:hover{text-decoration:underline;text-underline-offset:4px}.legal-footer .foot-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:rgba(255,255,255,.58);font-size:11px}@media(max-width:640px){.legal-footer .foot-links{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.legal-footer .foot-meta{display:grid;grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://hdnjapan.com/rebuild.html", "url": "https://hdnjapan.com/rebuild.html", "name": "広告を続けても予約が増えないクリニックへ｜集患・自費の立て直し診断 | 株式会社HDN", "description": "広告費をかけても問い合わせ・予約が増えない、自費メニューが散らかって何を推すか決まらない。株式会社HDNが集患・メニュー・導線・計測の4か所を切り分け、立て直しの順番を整理します。", "about": {"@id": "https://hdnjapan.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://hdnjapan.com/"}, {"@type": "ListItem", "position": 2, "name": "集患・自費の立て直し診断", "item": "https://hdnjapan.com/rebuild.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "広告費をかけているのに予約が増えません。何から見直せばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "広告の量を増やす前に、集患・メニュー・導線・計測の4か所を切り分けることをおすすめします。誰に何を届けているか、推す治療と価格・表示が整っているか、ホームページからLINE・問診・予約・決済まででどこで離れているか、何が効いているか数字で見えているかを確認し、直す順番を決めます。"}}, {"@type": "Question", "name": "自費メニューが増えすぎて、何を推せばいいか決まりません。", "acceptedAnswer": {"@type": "Answer", "text": "本業と自費のどちらを主戦場にするか、既存患者と地域の患者層に合うメニューはどれかを棚卸しし、推す治療・価格・表示（限定解除を含む）の整理から進めます。メニューを増やすこと自体が目的ではなく、患者に伝わる形に絞ることが先です。"}}, {"@type": "Question", "name": "広告代理店や制作会社の報告を見ても、次に何をすべきか分かりません。", "acceptedAnswer": {"@type": "Answer", "text": "報告の数字が予約・来院につながっているかを確認できる形に整えることが先です。計測（GA・広告・予約の接続）が見えていないと、施策の良し悪しを判断できません。無料相談では、現在の計測と導線を確認し、判断に必要な数字と次のアクションを整理します。"}}, {"@type": "Question", "name": "相談したら、必ず契約しなければなりませんか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。初回は現状の棚卸しと切り分けが目的で、新しい広告やシステムを売るための相談ではありません。必要な場合だけ、支援範囲と費用を着手前にご案内します。"}}]}, {"@type": "Organization", "@id": "https://hdnjapan.com/#organization", "name": "株式会社HDN", "url": "https://hdnjapan.com/"}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E16KETSSXB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E16KETSSXB');</script>
+</head>
+<body class="page-rebuild">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="assets/hdn-logo.png" alt="HDN">
+        <span>株式会社HDN<small>医療機関の導線設計・運用支援</small></span>
+      </a>
+      <nav class="nav" aria-label="主要ナビゲーション">
+        <a href="/">トップ</a>
+        <a href="self-pay.html">自費導入</a>
+        <a href="lhub.html">LHub</a>
+        <a href="https://article.hdnjapan.com/" target="_blank" rel="noopener noreferrer">記事・コラム</a>
+        <a href="#symptoms">症状チェック</a>
+        <a href="#flow">進め方</a>
+        <a href="/consultation-form.html?cta_source=rebuild&cta_intent=general&cta_position=cta_1" class="button">無料相談</a>
+      </nav>
+    </div>
+    <nav class="mobile-nav" aria-label="スマホ用主要ナビ">
+      <div class="mobile-nav-inner">
+        <a href="/">トップ</a>
+        <a href="self-pay.html">自費導入</a>
+        <a href="lhub.html">LHub</a>
+        <a href="https://article.hdnjapan.com/" target="_blank" rel="noopener noreferrer">記事</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Clinic Rebuild Check</p>
+          <h1>広告を続けても予約が増えない。その理由を、まず切り分けます。</h1>
+          <p class="lead">
+            集患がうまくいかない原因は、広告の量とは限りません。メニューの散らかり、受け皿の導線、表現の制約、計測の欠落。
+            どこで止まっているかを一緒に棚卸しして、直す順番を決めるのがこの診断です。新しい広告を売るための相談ではありません。
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="/consultation-form.html?cta_source=rebuild&amp;cta_intent=rebuild&amp;cta_position=cta_2">立て直しの切り分けを相談する</a>
+            <a class="button secondary" href="#symptoms">症状チェックを見る</a>
+          </div>
+        </div>
+
+        <aside class="diagnosis-box">
+          <img class="diagnosis-image" src="assets/hadano-profile.jpg" alt="株式会社HDN代表 羽田野剛士">
+          <h2>切り分けで確認すること</h2>
+          <ul class="diagnosis-list">
+            <li>集患：誰に何を届けているか、主戦場と入口の整合</li>
+            <li>メニュー：推す治療・価格・表示の整い方</li>
+            <li>導線：HPからLINE・問診・予約・決済・再診までの離脱箇所</li>
+            <li>計測：何が効いているか数字で見えているか</li>
+            <li>直す順番と、必要な支援範囲の整理</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="symptoms" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Symptom Check</p>
+            <h2 class="section-title">当てはまるものはありますか。</h2>
+          </div>
+          <p class="section-copy">
+            一つでも当てはまれば、広告や制作を増やす前に、止まっている場所の切り分けから始める価値があります。
+          </p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><h3>広告費をかけているのに、問い合わせ・予約が増えない</h3><p>入口の問題か、受け皿の問題か、計測できていないだけか。まず分けて考えます。</p></article>
+          <article class="card"><h3>問い合わせは来るが、予約や来院につながらない</h3><p>HP・LINE・問診・予約のどこで患者が離れているかを確認します。</p></article>
+          <article class="card"><h3>自費メニューが増えすぎて、何を推せばいいか決まらない</h3><p>既存患者と地域の患者層に合わせて、推す治療と表示を整理します。</p></article>
+          <article class="card"><h3>広告代理店・制作会社の報告を見ても、次に何をすべきか分からない</h3><p>数字が予約・来院につながっているか、判断できる形に整えます。</p></article>
+          <article class="card"><h3>本業と自費の、どちらを主戦場にすべきか決まっていない</h3><p>診療科、患者層、設備、人員体制から、主戦場の決め方を一緒に整理します。</p></article>
+          <article class="card"><h3>HP・LINE・予約・決済がばらばらで、患者が途中で離れている気がする</h3><p>患者が動く流れ全体を並べ、分断している箇所を特定します。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="check" class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Four Check Points</p>
+            <h2 class="section-title">切り分けの4か所</h2>
+          </div>
+          <p class="section-copy">
+            集患がうまくいかない理由は、たいてい一か所ではありません。4か所を順に見て、最初に直すべき場所を決めます。
+          </p>
+        </div>
+        <div class="grid-4">
+          <article class="card"><span class="tag">1. 集患</span><h3>誰に何を届けているか</h3><p>検索・広告・SNSの入口と、主戦場（本業／自費）の整合を確認します。</p></article>
+          <article class="card"><span class="tag">2. メニュー</span><h3>推す治療と表示の整い方</h3><p>治療内容、価格、限定解除など、患者に伝わる表示になっているかを確認します。</p></article>
+          <article class="card"><span class="tag">3. 導線</span><h3>どこで離れているか</h3><p>HPからLINE・問診、予約、決済、再診まで、患者が止まる箇所を確認します。</p></article>
+          <article class="card"><span class="tag">4. 計測</span><h3>数字で見えているか</h3><p>GA・広告・予約が接続され、何が効いているか判断できるかを確認します。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Flow</p>
+            <h2 class="section-title">進め方</h2>
+          </div>
+          <p class="section-copy">
+            初回は売り込みではなく、現状整理です。診断の詳細は<a href="consultation.html">無料相談・患者導線診断</a>のページでもご確認いただけます。
+          </p>
+        </div>
+        <div class="grid-4 flow">
+          <article class="card step"><h3>フォーム送信</h3><p>クリニック名、現在の集患・広告の状況、サイトURLを共有してください。</p></article>
+          <article class="card step"><h3>初回ヒアリング</h3><p>オンラインで、現状の集患・メニュー・導線・計測を確認します。</p></article>
+          <article class="card step"><h3>棚卸しと切り分け</h3><p>止まっている場所と、最初に直すべき順番を整理します。</p></article>
+          <article class="card step"><h3>立て直しの提案・見積</h3><p>必要な場合のみ、再構築と運用の支援範囲と費用を着手前に提示します。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Support</p>
+            <h2 class="section-title">診断から運用まで、一本の流れで支援します。</h2>
+          </div>
+          <p class="section-copy">
+            部品を売るのではなく、診断で決めた順番に沿って、必要なものだけを組み合わせます。
+          </p>
+        </div>
+        <div class="grid-4">
+          <article class="card"><span class="tag">診断</span><h3>無料相談・切り分け診断</h3><p>止まっている場所と直す順番を決めます。詳細は<a href="consultation.html">無料相談・患者導線診断</a>をご覧ください。</p></article>
+          <article class="card"><span class="tag">再構築</span><h3>主戦場と導線の立て直し</h3><p>主戦場の決定、メニューと表示の整理、HP／LPの作り直し、導線の接続。費用は支援範囲に応じて着手前に提示します。</p></article>
+          <article class="card"><span class="tag">運用</span><h3>LHub・運用支援</h3><p>LINEを起点とした予約・問診・決済案内・患者管理のLHubは初期導入費200,000円（税別）、月額30,000円（税別）。運用支援は月額65,000円（税別）で併用できます。</p></article>
+          <article class="card"><span class="tag">運用</span><h3>AI記事制作・公開支援</h3><p>検索・AI検索から見つけられる記事の継続発信は、初期110,000円（税別）、月額55,000円（税別）の独立したサービスです。</p></article>
+        </div>
+        <p class="section-copy" style="margin-top:22px;">※料金の詳細は<a href="pricing.html">料金ページ</a>をご覧ください。検索順位・患者数・売上の増加を保証するものではありません。</p>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">FAQ</p>
+            <h2 class="section-title">よくあるご質問</h2>
+          </div>
+          <p class="section-copy">
+            相談内容がまとまっていなくても問題ありません。何から手を付けるべきか分からない段階こそ整理できます。
+          </p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>広告費をかけているのに予約が増えません。何から見直せばよいですか？</h3>
+            <p>広告の量を増やす前に、集患・メニュー・導線・計測の4か所を切り分けることをおすすめします。誰に何を届けているか、推す治療と価格・表示が整っているか、ホームページからLINE・問診・予約・決済まででどこで離れているか、何が効いているか数字で見えているかを確認し、直す順番を決めます。</p>
+          </article>
+          <article class="card">
+            <h3>自費メニューが増えすぎて、何を推せばいいか決まりません。</h3>
+            <p>本業と自費のどちらを主戦場にするか、既存患者と地域の患者層に合うメニューはどれかを棚卸しし、推す治療・価格・表示（限定解除を含む）の整理から進めます。メニューを増やすこと自体が目的ではなく、患者に伝わる形に絞ることが先です。</p>
+          </article>
+          <article class="card">
+            <h3>広告代理店や制作会社の報告を見ても、次に何をすべきか分かりません。</h3>
+            <p>報告の数字が予約・来院につながっているかを確認できる形に整えることが先です。計測（GA・広告・予約の接続）が見えていないと、施策の良し悪しを判断できません。無料相談では、現在の計測と導線を確認し、判断に必要な数字と次のアクションを整理します。</p>
+          </article>
+          <article class="card">
+            <h3>相談したら、必ず契約しなければなりませんか？</h3>
+            <p>いいえ。初回は現状の棚卸しと切り分けが目的で、新しい広告やシステムを売るための相談ではありません。必要な場合だけ、支援範囲と費用を着手前にご案内します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="contact" class="contact">
+    <div class="contact-wrap">
+      <div class="contact-inner">
+        <div>
+          <h2>まずは、今のHP・広告・LINEの流れを見せてください。</h2>
+          <p>集患・メニュー・導線・計測のどこで止まっているかを確認し、最初に直すべき箇所を整理します。</p>
+        </div>
+        <a class="button" href="/consultation-form.html?cta_source=rebuild&amp;cta_intent=rebuild&amp;cta_position=cta_3">立て直しの切り分けを相談する</a>
+      </div>
+      <div class="contact-promise">
+        <h3>まずは、今の集患と導線を一緒に棚卸しします。</h3>
+        <span class="promise-label">HDNの初回相談で見ること</span>
+        <ul class="promise-list">
+          <li>契約の話より先に、どこで止まっているかを確認します。</li>
+          <li>広告、メニューと表示、HP・LINE・予約・決済、計測まで見ます。</li>
+          <li>現場で続かない施策や、無理な売り込み前提の提案はしません。</li>
+        </ul>
+        <p class="promise-foot">まずは現状確認だけで構いません。必要な場合だけ、次の進め方をご提案します。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer legal-footer" data-legal-footer="true"><div class="footer-inner foot"><div class="foot-links"><a href="privacy.html">プライバシー・個人情報保護</a><a href="terms.html">利用規約</a><a href="cookie-policy.html">Cookie・アクセス解析</a><a href="security.html">情報セキュリティ</a><a href="disclaimer.html">免責事項</a><a href="/#profile">会社概要</a></div><div class="foot-meta"><span>株式会社HDN｜医療機関の導線設計・運用支援</span><span>© HDN Inc.</span></div></div></footer>
+</body>
+</html>
