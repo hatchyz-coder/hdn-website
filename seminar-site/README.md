@@ -13,11 +13,13 @@ Recommended: Cloudflare Pages connected to `hatchyz-coder/hdn-website` with this
 
 This directory is intentionally excluded from the existing corporate-site GitHub Pages build, so adding the seminar site does not change `hdnjapan.com`.
 
-## Current event
+## Event status
 
-- `furuta-01/`
-- 2026-09-10 20:00 JST
-- Zoom online seminar
+- No event is currently open for registration. The next seminar date is undecided.
+- Past events (registration closed, pages kept as records):
+  - `furuta-01/` — 2026-09-10 20:00 JST, Zoom online seminar
+  - `furuta-02/` — 2026-10-29 20:00 JST, Zoom online seminar
+- The site top page (`index.html`) announces the closed state and routes next-seminar notification requests to the HDN consultation form.
 
 ## Form integration
 
