@@ -2,7 +2,11 @@
 
 > HDN Seminar is the official event site of HDN Co., Ltd. for online seminars aimed at people involved in clinic management and healthcare operations in Japan.
 
-This file covers https://seminar.hdnjapan.com/. No seminar is currently open; registration is closed for all listed events. The next seminar date is undecided. Use the linked pages as the source of truth for past event records. Do not treat this site as medical, legal, or financial advice.
+This file covers https://seminar.hdnjapan.com/. One seminar is currently open for registration: the 3rd seminar on 2027-01-21. Registration is closed for the past events listed below. Use the linked pages as the source of truth for each event. Do not treat this site as medical, legal, or financial advice.
+
+## Upcoming event (registration open)
+
+- [自費診療、何から始めればいい？（第3回）](https://seminar.hdnjapan.com/furuta-03/): To be held on 2027-01-21, 20:00-20:45 JST (Zoom, free). Registration is open on the event page. Speakers, agenda, and intended audience are listed there.
 
 ## Past events (registration closed)
 
@@ -11,7 +15,7 @@ This file covers https://seminar.hdnjapan.com/. No seminar is currently open; re
 
 ## Next seminar
 
-- The next seminar date is undecided. When a date is set, it will be announced at https://seminar.hdnjapan.com/.
+- The next seminar is the 3rd seminar on 2027-01-21 (see above). Registration is open at https://seminar.hdnjapan.com/furuta-03/.
 - [相談フォーム](https://hdnjapan.com/consultation-form.html?cta_source=seminar&cta_intent=seminar_next): Use this form to request notification of the next seminar, or to consult about introducing private-pay care and patient-journey design.
 
 ## Organizer
